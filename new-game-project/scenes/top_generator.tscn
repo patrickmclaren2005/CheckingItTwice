@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dot6ds1op2a6l"]
+
+[ext_resource type="Script" uid="uid://bqjgmdlva4xrf" path="res://scripts/top_generator.gd" id="1_bfioa"]
+[ext_resource type="Texture2D" uid="uid://b1aeym0r527fa" path="res://assets/toys/tops/bases/img_spinningtop_base_beige.png" id="2_3xhsq"]
+[ext_resource type="Texture2D" uid="uid://dskgm3pkf415h" path="res://assets/toys/tops/bases/img_spinningtop_base_purple.png" id="3_q1lgm"]
+[ext_resource type="Texture2D" uid="uid://cna8wedlamqm0" path="res://assets/toys/tops/bases/img_spinningtop_base_cyan.png" id="4_7e6ap"]
+[ext_resource type="Texture2D" uid="uid://dkoh6ej2rl5qb" path="res://assets/toys/tops/bases/img_spinningtop_base_white.png" id="5_q1lgm"]
+[ext_resource type="Texture2D" uid="uid://c2v081laydb8b" path="res://assets/toys/tops/stripes/img_spinningtop_stripe_green.png" id="6_ssi1k"]
+[ext_resource type="Texture2D" uid="uid://5b6a7tkrwopx" path="res://assets/toys/tops/stripes/img_spinningtop_stripe_red.png" id="7_s0bso"]
+[ext_resource type="Texture2D" uid="uid://oymvg51kpw1v" path="res://assets/toys/tops/stripes/img_spinningtop_stripe_blue.png" id="8_rheni"]
+[ext_resource type="Texture2D" uid="uid://d3bemmydavk7k" path="res://assets/toys/tops/stripes/img_spinningtop_stripe_yellow.png" id="9_s2rjf"]
+[ext_resource type="Resource" uid="uid://ctaebdsocsck0" path="res://resources/rules/rulebook.tres" id="10_s0bso"]
+
+[node name="top_generator" type="Node2D" unique_id=902128102]
+script = ExtResource("1_bfioa")
+base_gallery = Dictionary[int, CompressedTexture2D]({
+0: ExtResource("2_3xhsq"),
+1: ExtResource("3_q1lgm"),
+2: ExtResource("4_7e6ap"),
+3: ExtResource("5_q1lgm")
+})
+stripe_gallery = Dictionary[int, CompressedTexture2D]({
+0: ExtResource("6_ssi1k"),
+1: ExtResource("7_s0bso"),
+2: ExtResource("8_rheni"),
+3: ExtResource("9_s2rjf")
+})
+rulebook = ExtResource("10_s0bso")

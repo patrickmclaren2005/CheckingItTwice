@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Rulebook" format=3 uid="uid://ctaebdsocsck0"]
+
+[ext_resource type="Script" uid="uid://ddwi2nvg6knom" path="res://resources/rulebook.gd" id="1_goav7"]
+[ext_resource type="Script" uid="uid://bk0jf3k4eefbq" path="res://resources/toy_rule.gd" id="2_hmwgd"]
+[ext_resource type="Script" uid="uid://cujgdtg014h04" path="res://resources/condition_rule.gd" id="3_hmwgd"]
+
+[sub_resource type="Resource" id="Resource_glgca"]
+script = ExtResource("2_hmwgd")
+characteristic = "base_color"
+value = 0
+expected_result = true
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_hmwgd"]
+script = ExtResource("2_hmwgd")
+characteristic = "stripe_number"
+value = 2
+expected_result = true
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_hug1f"]
+script = ExtResource("2_hmwgd")
+characteristic = "stripe_color"
+value = 0
+expected_result = true
+array_index = 0
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_goav7"]
+script = ExtResource("3_hmwgd")
+condition = SubResource("Resource_hmwgd")
+requirement = SubResource("Resource_hug1f")
+value = null
+metadata/_custom_type_script = "uid://cujgdtg014h04"
+
+[resource]
+script = ExtResource("1_goav7")
+top_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_glgca"), SubResource("Resource_goav7")])
+metadata/_custom_type_script = "uid://ddwi2nvg6knom"
