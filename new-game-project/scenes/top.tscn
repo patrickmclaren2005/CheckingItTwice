@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cl7ud5yvvtesd"]
+
+[ext_resource type="Script" uid="uid://cj8srnbs8ihhd" path="res://scripts/top.gd" id="1_aclgy"]
+[ext_resource type="PackedScene" uid="uid://vkg4t3iw1t0b" path="res://scenes/draggable.tscn" id="3_kl8r5"]
+
+[node name="top" type="Node2D" unique_id=176389399 node_paths=PackedStringArray("base_sprite", "top_stripe", "mid_stripe", "bot_stripe")]
+scale = Vector2(5, 5)
+script = ExtResource("1_aclgy")
+base_sprite = NodePath("base")
+top_stripe = NodePath("base/stripe_top")
+mid_stripe = NodePath("base/stripe_middle")
+bot_stripe = NodePath("base/stripe_bottom")
+
+[node name="base" type="Sprite2D" parent="." unique_id=11529383]
+
+[node name="stripe_top" type="Sprite2D" parent="base" unique_id=1246709566]
+position = Vector2(0, -2)
+
+[node name="stripe_middle" type="Sprite2D" parent="base" unique_id=250099772]
+
+[node name="stripe_bottom" type="Sprite2D" parent="base" unique_id=626991055]
+position = Vector2(0, 2)
+
+[node name="Area2D" parent="." unique_id=1473742265 node_paths=PackedStringArray("root") instance=ExtResource("3_kl8r5")]
+root = NodePath("..")
+
+[node name="CollisionShape2D" parent="Area2D" index="0" unique_id=1371076242]
+scale = Vector2(1.6, 1.6)
+
+[editable path="Area2D"]
