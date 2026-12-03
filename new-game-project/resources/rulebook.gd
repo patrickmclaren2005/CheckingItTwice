@@ -17,5 +17,6 @@ func check_rules(category:RulebookCategories, toy:Toy) -> bool:
 		for rule in top_rules:
 			if rule.check_rule(toy) == false:
 				success = false
+				toy.errors.append(rule.failure_message)
 	
 	return success

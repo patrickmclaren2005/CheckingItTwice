@@ -10,9 +10,11 @@ size = Vector2(209, 213)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(209, 213)
 
-[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("top_generator")]
+[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("top_generator", "error_label")]
 script = ExtResource("1_e7kfv")
 top_generator = NodePath("top_generator")
+error_label = NodePath("error_label")
+success_text = "Congrats! You got it right!"
 
 [node name="reject" type="ColorRect" parent="." unique_id=322054756]
 offset_left = 873.0
@@ -46,5 +48,17 @@ shape = SubResource("RectangleShape2D_yf5fn")
 [node name="top_generator" parent="." unique_id=902128102 instance=ExtResource("2_em11a")]
 position = Vector2(272, 294)
 
+[node name="error_label" type="Label" parent="." unique_id=279353026]
+offset_left = 398.0
+offset_top = 29.0
+offset_right = 685.0
+offset_bottom = 68.0
+text = "Welcome to Checking It Twice! Please refer to
+README.txt for instructions."
+
 [connection signal="create_top" from="reject/Area2D" to="top_generator" method="_on_area_2d_create_top"]
+[connection signal="failure" from="reject/Area2D" to="." method="show_errors"]
+[connection signal="success" from="reject/Area2D" to="." method="show_success"]
 [connection signal="create_top" from="accept/Area2D" to="top_generator" method="_on_area_2d_create_top"]
+[connection signal="failure" from="accept/Area2D" to="." method="show_errors"]
+[connection signal="success" from="accept/Area2D" to="." method="show_success"]

@@ -5,6 +5,8 @@ extends Resource
 @export var value:Variant
 @export var expected_result:bool
 @export var array_index:int = -1
+@export var description:String
+@export var failure_message:String
 
 func check_rule(toy:Toy) -> bool:
 	if not toy.specifications.has(characteristic):
