@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cyicce4gl2uya"]
+
+[ext_resource type="Script" uid="uid://il2mc6u4trfb" path="res://scripts/robot.gd" id="1_e20l1"]
+[ext_resource type="Texture2D" uid="uid://nqf2lj1h6gd2" path="res://assets/toys/robots/antenna/img_robot_antenna_top.png" id="3_e20l1"]
+[ext_resource type="Texture2D" uid="uid://decc3tvjnsjv3" path="res://assets/toys/robots/antenna/img_robot_antenna_left.png" id="4_ujkns"]
+[ext_resource type="Texture2D" uid="uid://doh0a0cckkhiu" path="res://assets/toys/robots/antenna/img_robot_antenna_right.png" id="5_sycts"]
+[ext_resource type="PackedScene" uid="uid://vkg4t3iw1t0b" path="res://scenes/draggable.tscn" id="6_q5kvo"]
+
+[node name="robot" type="Node2D" unique_id=558478507 node_paths=PackedStringArray("base_sprite", "eye_sprite", "antenna_top_sprite", "antenna_left_sprite", "antenna_right_sprite")]
+scale = Vector2(5, 5)
+script = ExtResource("1_e20l1")
+base_sprite = NodePath("base")
+eye_sprite = NodePath("base/eyes")
+antenna_top_sprite = NodePath("base/antenna_top")
+antenna_left_sprite = NodePath("base/antenna_left")
+antenna_right_sprite = NodePath("base/antenna_right")
+
+[node name="base" type="Sprite2D" parent="." unique_id=203847251]
+
+[node name="eyes" type="Sprite2D" parent="base" unique_id=2079398378]
+
+[node name="antenna_top" type="Sprite2D" parent="base" unique_id=1726470280]
+visible = false
+texture = ExtResource("3_e20l1")
+
+[node name="antenna_left" type="Sprite2D" parent="base" unique_id=549285074]
+visible = false
+texture = ExtResource("4_ujkns")
+
+[node name="antenna_right" type="Sprite2D" parent="base" unique_id=1074967669]
+visible = false
+texture = ExtResource("5_sycts")
+
+[node name="Area2D" parent="." unique_id=1473742265 node_paths=PackedStringArray("root") instance=ExtResource("6_q5kvo")]
+scale = Vector2(0.8, 0.8)
+root = NodePath("..")

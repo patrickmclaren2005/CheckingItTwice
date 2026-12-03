@@ -21,3 +21,22 @@ enum TopStripeNumbers {
 	TWO,
 	THREE
 }
+
+enum RobotBaseColors {
+	BLUE,
+	GREEN,
+	WHITE
+}
+
+enum RobotEyeColors {
+	BLUE,
+	RED,
+	YELLOW
+}
+
+enum RobotAntennaNumbers {
+	ZERO,
+	ONE,
+	TWO,
+	THREE
+}

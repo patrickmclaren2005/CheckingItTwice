@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://d04wgaks2drwh"]
+
+[ext_resource type="Script" uid="uid://cbij31ti0agix" path="res://scripts/robot_generator.gd" id="1_k7ahk"]
+[ext_resource type="Texture2D" uid="uid://bgq08yofelydn" path="res://assets/toys/robots/bases/img_robot_base_blue.png" id="2_rmkmb"]
+[ext_resource type="Texture2D" uid="uid://bni0nd8ixuq2a" path="res://assets/toys/robots/bases/img_robot_base_green.png" id="3_hxl6n"]
+[ext_resource type="Texture2D" uid="uid://bsas44aerw1bt" path="res://assets/toys/robots/bases/img_robot_base_white.png" id="4_nk8sm"]
+[ext_resource type="Texture2D" uid="uid://24405ieqe5vk" path="res://assets/toys/robots/eyes/img_robot_eyes_blue.png" id="5_7wtxw"]
+[ext_resource type="Texture2D" uid="uid://duc4r5u1pqkjh" path="res://assets/toys/robots/eyes/img_robot_eyes_red.png" id="6_mskwx"]
+[ext_resource type="Texture2D" uid="uid://d3awtkwnh7evt" path="res://assets/toys/robots/eyes/img_robot_eyes_yellow.png" id="7_hrrvx"]
+
+[node name="robot_generator" type="Node2D" unique_id=288302665]
+script = ExtResource("1_k7ahk")
+robot_base_gallery = Dictionary[int, CompressedTexture2D]({
+0: ExtResource("2_rmkmb"),
+1: ExtResource("3_hxl6n"),
+2: ExtResource("4_nk8sm")
+})
+base_weights = PackedFloat32Array(30, 30, 35)
+eye_gallery = Dictionary[int, CompressedTexture2D]({
+0: ExtResource("5_7wtxw"),
+1: ExtResource("6_mskwx"),
+2: ExtResource("7_hrrvx")
+})
+eye_weights = PackedFloat32Array(30, 40, 30)
+antenna_num_weights = PackedFloat32Array(25, 15, 35, 25)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=210834198]
