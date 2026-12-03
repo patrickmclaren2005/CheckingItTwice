@@ -23,5 +23,3 @@ eye_gallery = Dictionary[int, CompressedTexture2D]({
 })
 eye_weights = PackedFloat32Array(30, 40, 30)
 antenna_num_weights = PackedFloat32Array(25, 15, 35, 25)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=210834198]
