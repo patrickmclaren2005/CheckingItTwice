@@ -33,8 +33,5 @@ func _on_area_entered(area: Area2D) -> void:
 	print(toy.approved)
 	print(success)
 	
-	if success:
-		toy_area.generate_new_toy()
-		toy.call_deferred("queue_free")
-	else:
-		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+	toy_area.check_entered_toy_status(toy)
+	root.queue_free()

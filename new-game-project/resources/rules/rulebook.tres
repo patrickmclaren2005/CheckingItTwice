@@ -9,6 +9,8 @@ script = ExtResource("2_hmwgd")
 characteristic = "base_color"
 value = 0
 expected_result = true
+description = "Spinning Tops must have a beige base colour."
+failure_message = "Non-biege tops are not allowed."
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
 [sub_resource type="Resource" id="Resource_hmwgd"]
@@ -31,9 +33,19 @@ script = ExtResource("3_hmwgd")
 condition = SubResource("Resource_hmwgd")
 requirement = SubResource("Resource_hug1f")
 value = null
+description = "If there are two stripes, the top one must be green."
+failure_message = "(Two strings only): Top string was not green."
 metadata/_custom_type_script = "uid://cujgdtg014h04"
+
+[sub_resource type="Resource" id="Resource_e7kfv"]
+script = ExtResource("2_hmwgd")
+characteristic = "stripe_number"
+value = 0
+description = "All tops must have at least one stripe."
+failure_message = "All tops must have at least one string."
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
 [resource]
 script = ExtResource("1_goav7")
-top_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_glgca"), SubResource("Resource_goav7")])
+top_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_glgca"), SubResource("Resource_goav7"), SubResource("Resource_e7kfv")])
 metadata/_custom_type_script = "uid://ddwi2nvg6knom"
