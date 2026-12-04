@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dp0f4apravop2" path="res://scripts/toy_detection_area.gd" id="1_0iqh6"]
 [ext_resource type="Script" uid="uid://bfo5aidb53bfi" path="res://scripts/desk.gd" id="1_e7kfv"]
-[ext_resource type="PackedScene" uid="uid://dot6ds1op2a6l" path="res://scenes/top_generator.tscn" id="2_em11a"]
-[ext_resource type="PackedScene" uid="uid://d04wgaks2drwh" path="res://scenes/robot_generator.tscn" id="4_8atfi"]
+[ext_resource type="PackedScene" uid="uid://ccq465fb6me1q" path="res://scenes/generator_manager.tscn" id="3_e7kfv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(209, 213)
@@ -11,9 +10,9 @@ size = Vector2(209, 213)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(209, 213)
 
-[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("top_generator", "error_label")]
+[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("gen_manager", "error_label")]
 script = ExtResource("1_e7kfv")
-top_generator = NodePath("top_generator")
+gen_manager = NodePath("generator_manager")
 error_label = NodePath("error_label")
 success_text = "Congrats! You got it right!"
 
@@ -46,9 +45,6 @@ good_toys = true
 position = Vector2(104.5, 106.5)
 shape = SubResource("RectangleShape2D_yf5fn")
 
-[node name="top_generator" parent="." unique_id=902128102 instance=ExtResource("2_em11a")]
-position = Vector2(-391, -116)
-
 [node name="error_label" type="Label" parent="." unique_id=279353026]
 offset_left = 398.0
 offset_top = 29.0
@@ -57,12 +53,12 @@ offset_bottom = 68.0
 text = "Welcome to Checking It Twice! Please refer to
 README.txt for instructions."
 
-[node name="robot_generator" parent="." unique_id=288302665 instance=ExtResource("4_8atfi")]
-position = Vector2(380, 302)
+[node name="generator_manager" parent="." unique_id=683862801 instance=ExtResource("3_e7kfv")]
+position = Vector2(276, 315)
 
-[connection signal="create_top" from="reject/Area2D" to="top_generator" method="_on_area_2d_create_top"]
+[connection signal="create_top" from="reject/Area2D" to="generator_manager" method="create_toy"]
 [connection signal="failure" from="reject/Area2D" to="." method="show_errors"]
 [connection signal="success" from="reject/Area2D" to="." method="show_success"]
-[connection signal="create_top" from="accept/Area2D" to="top_generator" method="_on_area_2d_create_top"]
+[connection signal="create_top" from="accept/Area2D" to="generator_manager" method="create_toy"]
 [connection signal="failure" from="accept/Area2D" to="." method="show_errors"]
 [connection signal="success" from="accept/Area2D" to="." method="show_success"]

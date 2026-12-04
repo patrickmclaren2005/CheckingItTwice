@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ccq465fb6me1q"]
+
+[ext_resource type="Script" uid="uid://c5rovvg08iqvu" path="res://scripts/generator_manager.gd" id="1_wi6na"]
+[ext_resource type="PackedScene" uid="uid://dot6ds1op2a6l" path="res://scenes/top_generator.tscn" id="2_kxvdo"]
+[ext_resource type="PackedScene" uid="uid://d04wgaks2drwh" path="res://scenes/robot_generator.tscn" id="3_4n443"]
+
+[node name="generator_manager" type="Node2D" unique_id=683862801 node_paths=PackedStringArray("top_gen", "robot_gen")]
+script = ExtResource("1_wi6na")
+top_gen = NodePath("top_generator")
+robot_gen = NodePath("robot_generator")
+
+[node name="top_generator" parent="." unique_id=902128102 instance=ExtResource("2_kxvdo")]
+
+[node name="robot_generator" parent="." unique_id=288302665 instance=ExtResource("3_4n443")]
