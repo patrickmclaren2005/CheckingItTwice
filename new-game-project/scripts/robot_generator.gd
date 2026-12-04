@@ -20,9 +20,8 @@ var antenna = ToyBlueprints.RobotAntennaNumbers
 @export_category("Antenna")
 @export var antenna_num_weights:PackedFloat32Array
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	create_robot()
+@export_category("Misc")
+@export var rulebook:Rulebook
 
 func create_robot():
 	var base_index = rng.rand_weighted(base_weights)
@@ -42,3 +41,6 @@ func create_robot():
 	new_robot.create_eyes(robot_eyes, eye_gallery[robot_eyes])
 	new_robot.create_antenna(antenna_array)
 	add_child(new_robot)
+	
+	var result:bool = rulebook.check_rules(Rulebook.RulebookCategories.ROBOT, new_robot)
+	new_robot.approved = result

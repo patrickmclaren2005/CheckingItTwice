@@ -16,14 +16,6 @@ var stripe_nums = ToyBlueprints.TopStripeNumbers
 @export var stripe_color_weights: PackedFloat32Array
 
 @export var rulebook:Rulebook
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	create_top()
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
 
 func create_top():
 	var base_index = rng.rand_weighted(base_weights)

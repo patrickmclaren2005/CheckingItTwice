@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://24405ieqe5vk" path="res://assets/toys/robots/eyes/img_robot_eyes_blue.png" id="5_7wtxw"]
 [ext_resource type="Texture2D" uid="uid://duc4r5u1pqkjh" path="res://assets/toys/robots/eyes/img_robot_eyes_red.png" id="6_mskwx"]
 [ext_resource type="Texture2D" uid="uid://d3awtkwnh7evt" path="res://assets/toys/robots/eyes/img_robot_eyes_yellow.png" id="7_hrrvx"]
+[ext_resource type="Resource" uid="uid://ctaebdsocsck0" path="res://resources/rules/rulebook.tres" id="8_mskwx"]
 
 [node name="robot_generator" type="Node2D" unique_id=288302665]
 script = ExtResource("1_k7ahk")
@@ -23,3 +24,4 @@ eye_gallery = Dictionary[int, CompressedTexture2D]({
 })
 eye_weights = PackedFloat32Array(30, 40, 30)
 antenna_num_weights = PackedFloat32Array(25, 15, 35, 25)
+rulebook = ExtResource("8_mskwx")
