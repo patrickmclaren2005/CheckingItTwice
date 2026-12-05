@@ -32,3 +32,15 @@ func check_rules(category:RulebookCategories, toy:Toy) -> bool:
 			toy.errors.append(rule.failure_message)
 	
 	return success
+
+func get_rules_as_string() -> String:
+	var rule_string:String = ""
+	rule_string += "Spinning Top Rules:\n"
+	for rule in top_rules:
+		rule_string += " - " + rule.description + "\n"
+	
+	rule_string += "\nRobot Rules:\n"
+	for rule in robot_rules:
+		rule_string += " - " + rule.description + "\n"
+	
+	return rule_string
