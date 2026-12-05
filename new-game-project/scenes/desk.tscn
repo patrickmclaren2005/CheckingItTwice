@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dp0f4apravop2" path="res://scripts/toy_detection_area.gd" id="1_0iqh6"]
 [ext_resource type="Script" uid="uid://bfo5aidb53bfi" path="res://scripts/desk.gd" id="1_e7kfv"]
+[ext_resource type="Resource" uid="uid://ctaebdsocsck0" path="res://resources/rules/rulebook.tres" id="2_8atfi"]
 [ext_resource type="PackedScene" uid="uid://ccq465fb6me1q" path="res://scenes/generator_manager.tscn" id="3_e7kfv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -10,11 +11,13 @@ size = Vector2(209, 213)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(209, 213)
 
-[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("gen_manager", "error_label")]
+[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("gen_manager", "error_label", "rules_label")]
 script = ExtResource("1_e7kfv")
 gen_manager = NodePath("generator_manager")
 error_label = NodePath("error_label")
+rules_label = NodePath("rules")
 success_text = "Congrats! You got it right!"
+rulebook = ExtResource("2_8atfi")
 
 [node name="reject" type="ColorRect" parent="." unique_id=322054756]
 offset_left = 873.0
@@ -54,7 +57,16 @@ text = "Welcome to Checking It Twice! Please refer to
 README.txt for instructions."
 
 [node name="generator_manager" parent="." unique_id=683862801 instance=ExtResource("3_e7kfv")]
-position = Vector2(276, 315)
+position = Vector2(459, 300)
+
+[node name="rules" type="Label" parent="." unique_id=582868763]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(300, 1000)
+offset_left = 27.0
+offset_top = 46.0
+offset_right = 275.0
+offset_bottom = 593.0
+autowrap_mode = 3
 
 [connection signal="create_top" from="reject/Area2D" to="generator_manager" method="create_toy"]
 [connection signal="failure" from="reject/Area2D" to="." method="show_errors"]

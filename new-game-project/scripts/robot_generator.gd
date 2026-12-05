@@ -39,7 +39,7 @@ func create_robot():
 	print("robot base: " + str(robot_base))
 	new_robot.create_base(robot_base, robot_base_gallery[robot_base])
 	new_robot.create_eyes(robot_eyes, eye_gallery[robot_eyes])
-	new_robot.create_antenna(antenna_array)
+	new_robot.create_antenna(antenna_array, antenna_num_index)
 	add_child(new_robot)
 	
 	var result:bool = rulebook.check_rules(Rulebook.RulebookCategories.ROBOT, new_robot)
