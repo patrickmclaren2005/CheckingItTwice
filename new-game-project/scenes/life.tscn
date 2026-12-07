@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://6td10oqnr5lj"]
+
+[ext_resource type="Texture2D" uid="uid://ba4g87m0aj8li" path="res://assets/ui/img_life.png" id="1_tf86k"]
+
+[node name="TextureRect" type="TextureRect" unique_id=751608557]
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 38.0
+offset_bottom = 38.0
+texture = ExtResource("1_tf86k")

@@ -40,7 +40,9 @@ func create_robot():
 	new_robot.create_base(robot_base, robot_base_gallery[robot_base])
 	new_robot.create_eyes(robot_eyes, eye_gallery[robot_eyes])
 	new_robot.create_antenna(antenna_array, antenna_num_index)
-	add_child(new_robot)
+	new_robot.position.x += rng.randf_range(-10.0, 10.0)
+	new_robot.position.y += rng.randf_range(-10.0, 10.0)
+	call_deferred("add_child", new_robot)
 	
 	var result:bool = rulebook.check_rules(Rulebook.RulebookCategories.ROBOT, new_robot)
 	new_robot.approved = result

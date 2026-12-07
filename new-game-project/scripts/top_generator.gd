@@ -41,11 +41,9 @@ func create_top():
 	var new_spinning_top:Top = TOP_SCENE.instantiate()
 	new_spinning_top.create_base(top_base, base_gallery[top_base])
 	new_spinning_top.create_stripes(top_stripe_num, top_stripes, top_stripe_tex)
+	new_spinning_top.position.x += rng.randf_range(-10.0, 10.0)
+	new_spinning_top.position.y += rng.randf_range(-10.0, 10.0)
 	call_deferred("add_child", new_spinning_top)
 	
 	var result:bool = rulebook.check_rules(Rulebook.RulebookCategories.SPINNING_TOP, new_spinning_top)
 	new_spinning_top.approved = result
-
-
-func _on_area_2d_create_top() -> void:
-	create_top()

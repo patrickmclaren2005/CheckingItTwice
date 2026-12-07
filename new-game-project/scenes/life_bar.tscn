@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ckr0iilxcipkn"]
+
+[ext_resource type="Script" uid="uid://d2vghu2kj48sg" path="res://scripts/life_bar.gd" id="1_thdg0"]
+[ext_resource type="PackedScene" uid="uid://6td10oqnr5lj" path="res://scenes/life.tscn" id="2_nkuye"]
+
+[node name="Node2D" type="Node2D" unique_id=1362042484 node_paths=PackedStringArray("container")]
+script = ExtResource("1_thdg0")
+container = NodePath("HBoxContainer")
+life_img = ExtResource("2_nkuye")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=915983085]
+offset_right = 16.0
+offset_bottom = 16.0

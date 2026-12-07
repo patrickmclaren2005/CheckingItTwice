@@ -7,7 +7,7 @@ extends Node2D
 
 var rng = RandomNumberGenerator.new()
 
-func _init():
+func _ready():
 	if top_gen == null:
 		push_warning("Warning: Top Generator is null. Assigning...")
 		top_gen = $top_generator
@@ -22,6 +22,7 @@ func create_robot():
 	robot_gen.create_robot()
 
 func create_toy():
+	print("CREATING TOY")
 	var random_gen = rng.randi_range(0, 1)
 	match random_gen:
 		0:
