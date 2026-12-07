@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cxv0tf7426w4f"]
+
+[ext_resource type="Texture2D" uid="uid://by2yrd7kdj5f0" path="res://assets/ui/buttons/001-Normal.png" id="1_hm208"]
+[ext_resource type="Script" uid="uid://c21dqyyu7yehe" path="res://scripts/start_screen.gd" id="1_r2jwc"]
+[ext_resource type="FontFile" uid="uid://bfhsdrgkmw0w" path="res://assets/fonts/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="2_he1sj"]
+[ext_resource type="PackedScene" uid="uid://086efqw4auwr" path="res://scenes/desk.tscn" id="2_hm208"]
+[ext_resource type="Theme" uid="uid://dlp8jchu8l3hs" path="res://assets/ui/button_theme.tres" id="3_he1sj"]
+
+[node name="start_screen" type="Control" unique_id=1181515353 node_paths=PackedStringArray("start_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r2jwc")
+start_button = NodePath("Button")
+game_scene = ExtResource("2_hm208")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1629996674]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -276.0
+offset_top = 40.0
+offset_right = 266.0
+offset_bottom = 227.0
+grow_horizontal = 2
+texture = ExtResource("1_hm208")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=51327214]
+layout_mode = 1
+offset_top = 45.0
+offset_right = 545.0
+offset_bottom = 125.0
+theme_override_fonts/font = ExtResource("2_he1sj")
+theme_override_font_sizes/font_size = 65
+text = "Checking it Twice"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1837064588]
+layout_mode = 0
+offset_left = 451.0
+offset_top = 283.0
+offset_right = 700.0
+offset_bottom = 358.0
+theme = ExtResource("3_he1sj")
+text = "Play"

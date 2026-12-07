@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bfo5aidb53bfi" path="res://scripts/desk.gd" id="1_e7kfv"]
 [ext_resource type="Resource" uid="uid://ctaebdsocsck0" path="res://resources/rules/rulebook.tres" id="2_8atfi"]
 [ext_resource type="PackedScene" uid="uid://ccq465fb6me1q" path="res://scenes/generator_manager.tscn" id="3_e7kfv"]
+[ext_resource type="FontFile" uid="uid://bfhsdrgkmw0w" path="res://assets/fonts/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="5_vxfw4"]
+[ext_resource type="PackedScene" uid="uid://ckr0iilxcipkn" path="res://scenes/life_bar.tscn" id="6_sista"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(209, 213)
@@ -11,22 +13,24 @@ size = Vector2(209, 213)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(209, 213)
 
-[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("gen_manager", "error_label", "rules_label")]
+[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("gen_manager", "error_label", "rules_label", "lifebar")]
 script = ExtResource("1_e7kfv")
 gen_manager = NodePath("generator_manager")
 error_label = NodePath("error_label")
 rules_label = NodePath("rules")
 success_text = "Congrats! You got it right!"
 rulebook = ExtResource("2_8atfi")
+lifebar = NodePath("lifebar")
 
 [node name="reject" type="ColorRect" parent="." unique_id=322054756]
 offset_left = 873.0
-offset_top = 54.0
+offset_top = -100.0
 offset_right = 1082.0
-offset_bottom = 267.0
+offset_bottom = 112.99985
 color = Color(1, 0, 0, 1)
 
 [node name="Area2D" type="Area2D" parent="reject" unique_id=692790432]
+input_pickable = false
 script = ExtResource("1_0iqh6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="reject/Area2D" unique_id=1317038114]
@@ -35,12 +39,13 @@ shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="accept" type="ColorRect" parent="." unique_id=1984614056]
 offset_left = 873.0
-offset_top = 355.0
+offset_top = 550.0
 offset_right = 1082.0
-offset_bottom = 568.0
+offset_bottom = 763.0004
 color = Color(0, 1, 0, 1)
 
 [node name="Area2D" type="Area2D" parent="accept" unique_id=420912820]
+input_pickable = false
 script = ExtResource("1_0iqh6")
 good_toys = true
 
@@ -53,6 +58,7 @@ offset_left = 398.0
 offset_top = 29.0
 offset_right = 685.0
 offset_bottom = 68.0
+theme_override_fonts/font = ExtResource("5_vxfw4")
 text = "Welcome to Checking It Twice! Please refer to
 README.txt for instructions."
 
@@ -66,11 +72,14 @@ offset_left = 27.0
 offset_top = 46.0
 offset_right = 275.0
 offset_bottom = 593.0
+theme_override_fonts/font = ExtResource("5_vxfw4")
 autowrap_mode = 3
 
-[connection signal="create_top" from="reject/Area2D" to="generator_manager" method="create_toy"]
+[node name="lifebar" parent="." unique_id=1362042484 instance=ExtResource("6_sista")]
+position = Vector2(20.000004, 559.00006)
+scale = Vector2(5, 5)
+
 [connection signal="failure" from="reject/Area2D" to="." method="show_errors"]
 [connection signal="success" from="reject/Area2D" to="." method="show_success"]
-[connection signal="create_top" from="accept/Area2D" to="generator_manager" method="create_toy"]
 [connection signal="failure" from="accept/Area2D" to="." method="show_errors"]
 [connection signal="success" from="accept/Area2D" to="." method="show_success"]

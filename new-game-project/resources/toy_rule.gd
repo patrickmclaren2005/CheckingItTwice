@@ -20,11 +20,6 @@ func check_rule(toy:Toy) -> bool:
 			return false
 		
 		target = target[array_index]
-	print("Characteristic: ", characteristic)
-	print("Target: ", target)
-	print("Target type: ", type_string(typeof(target)))
-	print("Value: ", value)
-	print("Value type: ", type_string(typeof(value)))
 	
 	var result = target == value
 	return result == expected_result

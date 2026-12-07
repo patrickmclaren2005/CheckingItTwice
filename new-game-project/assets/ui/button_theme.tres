@@ -1,0 +1,33 @@
+[gd_resource type="Theme" format=3 uid="uid://dlp8jchu8l3hs"]
+
+[ext_resource type="Texture2D" uid="uid://qklc5vvl6ddk" path="res://assets/ui/buttons/004-Disabled.png" id="1_fjmdd"]
+[ext_resource type="FontFile" uid="uid://bfhsdrgkmw0w" path="res://assets/fonts/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="1_lfd2v"]
+[ext_resource type="Texture2D" uid="uid://dup4rpyge52d4" path="res://assets/ui/buttons/002-Hovered.png" id="1_ndkyv"]
+[ext_resource type="Texture2D" uid="uid://by2yrd7kdj5f0" path="res://assets/ui/buttons/001-Normal.png" id="2_qmrb3"]
+[ext_resource type="Texture2D" uid="uid://cajnecielvjvj" path="res://assets/ui/buttons/003-Pressed.png" id="3_lfd2v"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ndkyv"]
+texture = ExtResource("1_fjmdd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hmvc4"]
+texture = ExtResource("1_ndkyv")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fjmdd"]
+texture = ExtResource("3_lfd2v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5vc0i"]
+texture = ExtResource("2_qmrb3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qmrb3"]
+texture = ExtResource("3_lfd2v")
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(1, 1, 1, 0.8901961)
+Button/font_sizes/font_size = 21
+Button/fonts/font = ExtResource("1_lfd2v")
+Button/styles/disabled = SubResource("StyleBoxTexture_ndkyv")
+Button/styles/hover = SubResource("StyleBoxTexture_hmvc4")
+Button/styles/hover_pressed = SubResource("StyleBoxTexture_fjmdd")
+Button/styles/normal = SubResource("StyleBoxTexture_5vc0i")
+Button/styles/pressed = SubResource("StyleBoxTexture_qmrb3")
