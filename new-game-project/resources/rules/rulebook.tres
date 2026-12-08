@@ -8,7 +8,7 @@
 script = ExtResource("2_hmwgd")
 characteristic = "eye_color"
 value = 1
-description = "The robots eyes must not be red."
+description = "The robots eyes must not be [color=red]red.[/color]"
 failure_message = "Red eyes are not allowed."
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
@@ -39,7 +39,7 @@ script = ExtResource("3_hmwgd")
 condition = SubResource("Resource_glgca")
 requirement = SubResource("Resource_xwnim")
 value = null
-description = "If the robot has two antenna, the base colour must be green."
+description = "If the robot has two antenna, the base colour must be [color=green]green.[/color]"
 failure_message = "Two-antenna robots must be green."
 metadata/_custom_type_script = "uid://cujgdtg014h04"
 
@@ -48,7 +48,7 @@ script = ExtResource("2_hmwgd")
 characteristic = "stripe_number"
 value = 0
 description = "All tops must have at least one stripe."
-failure_message = "All tops must have at least one string."
+failure_message = "All tops must have at least one stripe."
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
 [sub_resource type="Resource" id="Resource_0um32"]
@@ -56,7 +56,7 @@ script = ExtResource("2_hmwgd")
 characteristic = "base_color"
 value = 0
 expected_result = true
-description = "Spinning Tops must have a beige base colour."
+description = "Spinning Tops must have a [color=dark_goldenrod]beige[/color] base colour."
 failure_message = "Non-biege tops are not allowed."
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
@@ -80,8 +80,8 @@ script = ExtResource("3_hmwgd")
 condition = SubResource("Resource_mxbyw")
 requirement = SubResource("Resource_hug1f")
 value = null
-description = "If there are two stripes, the top one must be green."
-failure_message = "(Two strings only): Top string was not green."
+description = "If there are exactly two stripes, the top one must be [color=green]green[/color]."
+failure_message = "(Two strings only): Top stripe was not green."
 metadata/_custom_type_script = "uid://cujgdtg014h04"
 
 [resource]

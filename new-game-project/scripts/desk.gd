@@ -3,7 +3,7 @@ extends Node2D
 
 @export var gen_manager:GeneratorManager
 @export var error_label:Label
-@export var rules_label:Label
+@export var rules_label:RichTextLabel
 @export var success_text:String
 @export var rulebook:Rulebook
 @export var lifebar:LifeBar
