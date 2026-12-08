@@ -9,6 +9,7 @@ extends Node2D
 @export var lifebar:LifeBar
 
 func _ready() -> void:
+	PlayerStatus.new_score = 0
 	lifebar.zero_life.connect(game_over)
 	gen_manager.create_toy()
 	show_rules()
@@ -24,6 +25,7 @@ func show_errors(errors:Array[String]):
 		gen_manager.create_toy()
 
 func show_success():
+	PlayerStatus.add_to_score()
 	error_label.text = success_text
 	error_label.add_theme_color_override("font_color", Color.GREEN)
 	gen_manager.create_toy()

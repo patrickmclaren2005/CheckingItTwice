@@ -19,7 +19,7 @@ base_gallery = Dictionary[int, CompressedTexture2D]({
 2: ExtResource("4_7e6ap"),
 3: ExtResource("5_q1lgm")
 })
-base_weights = PackedFloat32Array(40, 20, 20, 20)
+base_weights = PackedFloat32Array(28, 32, 20, 20)
 stripe_gallery = Dictionary[int, CompressedTexture2D]({
 0: ExtResource("6_ssi1k"),
 1: ExtResource("7_s0bso"),
