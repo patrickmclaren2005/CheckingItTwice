@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dk778su4w3p14"]
+
+[ext_resource type="Theme" uid="uid://bsbqmpvu8ykc2" path="res://assets/ui/rule_theme.tres" id="1_1demy"]
+
+[node name="RichTextLabel" type="RichTextLabel" unique_id=503624521]
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("1_1demy")
+bbcode_enabled = true
+fit_content = true
