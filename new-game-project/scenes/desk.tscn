@@ -65,15 +65,15 @@ README.txt for instructions."
 [node name="generator_manager" parent="." unique_id=683862801 instance=ExtResource("3_e7kfv")]
 position = Vector2(459, 300)
 
-[node name="rules" type="Label" parent="." unique_id=582868763]
+[node name="rules" type="RichTextLabel" parent="." unique_id=1844287063]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(300, 1000)
 offset_left = 27.0
 offset_top = 46.0
 offset_right = 275.0
 offset_bottom = 593.0
-theme_override_fonts/font = ExtResource("5_vxfw4")
-autowrap_mode = 3
+theme_override_fonts/normal_font = ExtResource("5_vxfw4")
+bbcode_enabled = true
 
 [node name="lifebar" parent="." unique_id=1362042484 instance=ExtResource("6_sista")]
 position = Vector2(20.000004, 559.00006)

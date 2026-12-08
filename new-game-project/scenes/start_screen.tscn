@@ -48,3 +48,18 @@ offset_right = 700.0
 offset_bottom = 358.0
 theme = ExtResource("3_he1sj")
 text = "Play"
+
+[node name="Label" type="Label" parent="." unique_id=450833014]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -138.0
+offset_top = 232.0
+offset_right = 138.0
+offset_bottom = -394.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_he1sj")
+text = "A game by Featherless Chickens Studios"
