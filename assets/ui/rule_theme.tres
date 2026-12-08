@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://bsbqmpvu8ykc2"]
+
+[ext_resource type="FontFile" uid="uid://bfhsdrgkmw0w" path="res://assets/fonts/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="1_doret"]
+
+[resource]
+RichTextLabel/colors/default_color = Color(0.3415615, 0.34110805, 9.62615e-08, 1)
+RichTextLabel/font_sizes/normal_font_size = 10
+RichTextLabel/fonts/normal_font = ExtResource("1_doret")
