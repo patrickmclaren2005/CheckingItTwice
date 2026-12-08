@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cxv0tf7426w4f" path="res://scenes/start_screen.tscn" id="2_racf3"]
 [ext_resource type="Theme" uid="uid://dlp8jchu8l3hs" path="res://assets/ui/button_theme.tres" id="2_wqhvx"]
 
-[node name="Control" type="Control" unique_id=790149090 node_paths=PackedStringArray("return_button")]
+[node name="Control" type="Control" unique_id=790149090 node_paths=PackedStringArray("return_button", "score_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,6 +15,7 @@ grow_vertical = 2
 script = ExtResource("1_tbwuq")
 menu = ExtResource("2_racf3")
 return_button = NodePath("Button")
+score_label = NodePath("score/Label")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1436090326]
 layout_mode = 1
@@ -51,3 +52,18 @@ offset_right = 623.0
 offset_bottom = 519.0
 theme = ExtResource("2_wqhvx")
 text = "Return"
+
+[node name="score" type="Control" parent="." unique_id=1372833852]
+anchors_preset = 0
+offset_left = 211.0
+offset_top = 409.0
+offset_right = 914.0
+offset_bottom = 464.0
+
+[node name="Label" type="Label" parent="score" unique_id=495885864]
+layout_mode = 0
+offset_right = 703.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("1_xeevv")
+theme_override_font_sizes/font_size = 39
+horizontal_alignment = 1

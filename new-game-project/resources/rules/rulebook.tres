@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ddwi2nvg6knom" path="res://resources/rulebook.gd" id="1_goav7"]
 [ext_resource type="Script" uid="uid://bk0jf3k4eefbq" path="res://resources/toy_rule.gd" id="2_hmwgd"]
 [ext_resource type="Script" uid="uid://cujgdtg014h04" path="res://resources/condition_rule.gd" id="3_hmwgd"]
+[ext_resource type="Script" uid="uid://b4y07v8cf53xx" path="res://resources/or_rule.gd" id="4_glgca"]
 
 [sub_resource type="Resource" id="Resource_e7kfv"]
 script = ExtResource("2_hmwgd")
@@ -56,9 +57,22 @@ script = ExtResource("2_hmwgd")
 characteristic = "base_color"
 value = 0
 expected_result = true
-description = "Spinning Tops must have a [color=dark_goldenrod]beige[/color] base colour."
-failure_message = "Non-biege tops are not allowed."
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_d065f"]
+script = ExtResource("2_hmwgd")
+characteristic = "base_color"
+value = 1
+expected_result = true
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_racf3"]
+script = ExtResource("4_glgca")
+ruleList = Array[ExtResource("2_hmwgd")]([SubResource("Resource_0um32"), SubResource("Resource_d065f")])
+value = null
+description = "A top must either be [color=dark_goldenrod]brown[/color] or [color=purple]purple.[/color]"
+failure_message = "Top must either be brown or purple."
+metadata/_custom_type_script = "uid://b4y07v8cf53xx"
 
 [sub_resource type="Resource" id="Resource_mxbyw"]
 script = ExtResource("2_hmwgd")
@@ -86,6 +100,6 @@ metadata/_custom_type_script = "uid://cujgdtg014h04"
 
 [resource]
 script = ExtResource("1_goav7")
-top_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_8b2s8"), SubResource("Resource_0um32"), SubResource("Resource_goav7")])
+top_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_8b2s8"), SubResource("Resource_racf3"), SubResource("Resource_goav7")])
 robot_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_e7kfv"), SubResource("Resource_a8xfr"), SubResource("Resource_hmwgd")])
 metadata/_custom_type_script = "uid://ddwi2nvg6knom"
