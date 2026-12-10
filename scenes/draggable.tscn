@@ -4,7 +4,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
-[node name="Area2D" type="Area2D" unique_id=1473742265]
+[node name="draggable" type="Area2D" unique_id=1473742265]
 script = ExtResource("1_g8jaa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371076242]

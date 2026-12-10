@@ -1,18 +1,22 @@
 [gd_scene format=3 uid="uid://b3dpsoajk2n3j"]
 
-[ext_resource type="PackedScene" uid="uid://dk778su4w3p14" path="res://scenes/rule.tscn" id="1_kkqxg"]
+[ext_resource type="Script" uid="uid://i36i3dvpq7bt" path="res://scripts/rulebook_page.gd" id="1_kkqxg"]
 
-[node name="page" type="Node2D" unique_id=1227966596]
+[node name="page" type="Node2D" unique_id=1227966596 node_paths=PackedStringArray("container")]
+script = ExtResource("1_kkqxg")
+container = NodePath("ColorRect/outline/padding/container")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=727812425]
 offset_right = 150.0
 offset_bottom = 225.0
+mouse_filter = 2
 color = Color(0.8392157, 0.8352941, 0.6117647, 1)
 
 [node name="outline" type="Control" parent="ColorRect" unique_id=388311312]
 anchors_preset = 0
 offset_right = 150.0
 offset_bottom = 225.0
+mouse_filter = 1
 
 [node name="padding" type="Control" parent="ColorRect/outline" unique_id=674516789]
 anchors_preset = 0
@@ -20,11 +24,9 @@ offset_left = 8.0
 offset_top = 9.0
 offset_right = 142.0
 offset_bottom = 216.0
+mouse_filter = 1
 
 [node name="container" type="VBoxContainer" parent="ColorRect/outline/padding" unique_id=1015741204]
 layout_mode = 0
 offset_right = 134.0
 offset_bottom = 207.0
-
-[node name="RichTextLabel" parent="ColorRect/outline/padding/container" unique_id=503624521 instance=ExtResource("1_kkqxg")]
-layout_mode = 2

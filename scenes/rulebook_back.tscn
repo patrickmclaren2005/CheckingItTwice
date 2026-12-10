@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cj4mbr58n8t6t"]
+
+[ext_resource type="Texture2D" uid="uid://dpkidt3xynua4" path="res://assets/rulebook/img_rulebook_back.png" id="1_00ugw"]
+[ext_resource type="Script" uid="uid://cnvvaw53o8iaj" path="res://scripts/rulebook_cover.gd" id="2_d7eah"]
+
+[node name="rulebook_back" type="Sprite2D" unique_id=830350320]
+position = Vector2(-0.20027082, 0.1998187)
+scale = Vector2(3.4045458, 3.3969698)
+texture = ExtResource("1_00ugw")
+offset = Vector2(22.058825, 32.941177)
+script = ExtResource("2_d7eah")
