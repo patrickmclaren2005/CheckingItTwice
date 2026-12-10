@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ccq465fb6me1q" path="res://scenes/generator_manager.tscn" id="3_e7kfv"]
 [ext_resource type="FontFile" uid="uid://bfhsdrgkmw0w" path="res://assets/fonts/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="5_vxfw4"]
 [ext_resource type="PackedScene" uid="uid://ckr0iilxcipkn" path="res://scenes/life_bar.tscn" id="6_sista"]
+[ext_resource type="PackedScene" uid="uid://c48srbppjvdpg" path="res://scenes/rulebook_object.tscn" id="7_y0kep"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(209, 213)
@@ -13,11 +14,10 @@ size = Vector2(209, 213)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(209, 213)
 
-[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("gen_manager", "error_label", "rules_label", "lifebar")]
+[node name="desk" type="Node2D" unique_id=2078129293 node_paths=PackedStringArray("gen_manager", "error_label", "lifebar")]
 script = ExtResource("1_e7kfv")
 gen_manager = NodePath("generator_manager")
 error_label = NodePath("error_label")
-rules_label = NodePath("rules")
 success_text = "Congrats! You got it right!"
 rulebook = ExtResource("2_8atfi")
 lifebar = NodePath("lifebar")
@@ -59,27 +59,21 @@ offset_top = 29.0
 offset_right = 685.0
 offset_bottom = 68.0
 theme_override_fonts/font = ExtResource("5_vxfw4")
-text = "Welcome to Checking It Twice! Please refer to
-README.txt for instructions."
 
 [node name="generator_manager" parent="." unique_id=683862801 instance=ExtResource("3_e7kfv")]
 position = Vector2(459, 300)
-
-[node name="rules" type="RichTextLabel" parent="." unique_id=1844287063]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(300, 1000)
-offset_left = 27.0
-offset_top = 46.0
-offset_right = 275.0
-offset_bottom = 593.0
-theme_override_fonts/normal_font = ExtResource("5_vxfw4")
-bbcode_enabled = true
 
 [node name="lifebar" parent="." unique_id=1362042484 instance=ExtResource("6_sista")]
 position = Vector2(20.000004, 559.00006)
 scale = Vector2(5, 5)
 
+[node name="rulebook_object" parent="." unique_id=2056143972 instance=ExtResource("7_y0kep")]
+position = Vector2(51, 98)
+
 [connection signal="failure" from="reject/Area2D" to="." method="show_errors"]
 [connection signal="success" from="reject/Area2D" to="." method="show_success"]
 [connection signal="failure" from="accept/Area2D" to="." method="show_errors"]
 [connection signal="success" from="accept/Area2D" to="." method="show_success"]
+[connection signal="destroyed_rulebook" from="rulebook_object/draggable" to="." method="_on_draggable_destroyed_rulebook"]
+
+[editable path="rulebook_object"]

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c48srbppjvdpg"]
+
+[ext_resource type="Script" uid="uid://ckadri3nrhxce" path="res://scripts/rulebook_object.gd" id="1_2o6ji"]
+[ext_resource type="PackedScene" uid="uid://b3dpsoajk2n3j" path="res://scenes/page.tscn" id="2_isiiv"]
+[ext_resource type="Resource" uid="uid://ctaebdsocsck0" path="res://resources/rules/rulebook.tres" id="2_w87fd"]
+[ext_resource type="Script" uid="uid://buvg52eim4lwy" path="res://scripts/draggable.gd" id="3_6xgc4"]
+[ext_resource type="PackedScene" uid="uid://c72r54yhslljx" path="res://scenes/rulebook_cover.tscn" id="3_isiiv"]
+[ext_resource type="PackedScene" uid="uid://cj4mbr58n8t6t" path="res://scenes/rulebook_back.tscn" id="4_rsxfd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(72, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(72, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w87fd"]
+size = Vector2(76, 112)
+
+[node name="rulebook_object" type="Node2D" unique_id=2056143972 node_paths=PackedStringArray("left_side", "right_side", "current_page")]
+script = ExtResource("1_2o6ji")
+rulebook_page = ExtResource("2_isiiv")
+rulebook_cover = ExtResource("3_isiiv")
+rulebook_back = ExtResource("4_rsxfd")
+rulebook = ExtResource("2_w87fd")
+left_side = NodePath("left_page")
+right_side = NodePath("right_page")
+current_page = NodePath("current_page")
+
+[node name="left_page" type="Area2D" parent="." unique_id=2135857488]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left_page" unique_id=6692242]
+position = Vector2(36, 112)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="right_page" type="Area2D" parent="." unique_id=177120039]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right_page" unique_id=1354286211]
+position = Vector2(116, 112)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="draggable" type="Area2D" parent="." unique_id=1473742265 node_paths=PackedStringArray("root")]
+script = ExtResource("3_6xgc4")
+root = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="draggable" unique_id=1371076242]
+position = Vector2(76, 112)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_w87fd")
+
+[node name="current_page" type="Node2D" parent="." unique_id=2092311696]
+
+[connection signal="area_entered" from="draggable" to="draggable" method="_on_area_entered"]
+[connection signal="area_exited" from="draggable" to="draggable" method="_on_area_exited"]
+[connection signal="mouse_entered" from="draggable" to="draggable" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="draggable" to="draggable" method="_on_mouse_exited"]

@@ -1,6 +1,8 @@
 class_name Draggable
 extends Area2D
 
+signal destroyed_rulebook
+
 @export var root:Node2D
 @export var drag_enabled:bool = true
 
@@ -15,8 +17,7 @@ func _physics_process(delta: float) -> void:
 	var view_rect:Rect2 = get_viewport_rect()
 	var vec_rect:Vector2 = view_rect.size
 	
-	root.global_position.x = clampf(root.global_position.x, 0, vec_rect.x)
-	root.global_position.y = clampf(root.global_position.y, 0, vec_rect.y)
+	root.global_position = clamp(root.global_position, Vector2.ZERO, vec_rect)
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("select"):
@@ -40,7 +41,7 @@ func _on_mouse_exited() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area is not ToyDetector:
 		return
-	if root is not Toy:
+	if root is not Toy and root is not RulebookObject:
 		return
 	if Input.is_action_pressed("select") == true:
 		current_area = area
@@ -51,6 +52,9 @@ func send_toy(toy_area:ToyDetector):
 		return
 	var toy = root
 	if toy is not Toy:
+		if toy is RulebookObject:
+			destroyed_rulebook.emit()
+			toy.queue_free()
 		return
 	toy_area.check_entered_toy_status(toy)
 	root.queue_free()
