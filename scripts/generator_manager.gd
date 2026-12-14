@@ -6,7 +6,9 @@ extends Node2D
 @export var robot_gen:RobotGenerator
 @export var jack_gen:JackGenerator
 
+@export_category("Generator Random Weights")
 @export var gen_weights:PackedFloat32Array
+
 var rng = RandomNumberGenerator.new()
 
 func _ready():
