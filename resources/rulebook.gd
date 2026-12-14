@@ -14,6 +14,12 @@ enum RulebookCategories {
 @export_category("Robot Rules")
 @export var robot_rules:Array[ToyRule] = []
 
+@export_category("Jack Rules")
+@export var jack_rules:Array[ToyRule] = []
+
+@export_category("Doll Rules")
+@export var doll_rules:Array[ToyRule] = []
+
 func check_rules(category:RulebookCategories, toy:Toy) -> bool:
 	var success = true
 	var ruleset = null
@@ -21,6 +27,10 @@ func check_rules(category:RulebookCategories, toy:Toy) -> bool:
 		ruleset = top_rules
 	elif category == RulebookCategories.ROBOT:
 		ruleset = robot_rules
+	elif category == RulebookCategories.JACKINTHEBOX:
+		ruleset = jack_rules
+	elif category == RulebookCategories.DOLL:
+		ruleset = doll_rules
 	
 	if ruleset == null:
 		push_error("Error: Ruleset is null")

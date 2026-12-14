@@ -13,13 +13,13 @@ var start_in_drag:bool = false
 
 var current_area:Area2D
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var view_rect:Rect2 = get_viewport_rect()
 	var vec_rect:Vector2 = view_rect.size
 	
 	root.global_position = clamp(root.global_position, Vector2.ZERO, vec_rect)
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("select"):
 		if mouse_detected:
 			distance_from_mouse = root.position - get_global_mouse_position()

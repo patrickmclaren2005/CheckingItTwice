@@ -1,6 +1,7 @@
 class_name ToyMods
 extends Node
 
+#region Top
 enum TopBaseColors {
 	BEIGE,
 	PURPLE,
@@ -21,7 +22,8 @@ enum TopStripeNumbers {
 	TWO,
 	THREE
 }
-
+#endregion
+#region Robot
 enum RobotBaseColors {
 	BLUE,
 	GREEN,
@@ -40,3 +42,11 @@ enum RobotAntennaNumbers {
 	TWO,
 	THREE
 }
+#endregion
+#region Jack
+enum JackColors {
+	BLUE,
+	GREEN,
+	RED
+}
+#endregion

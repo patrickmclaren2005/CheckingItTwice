@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://di08k46uy76gm"]
+
+[ext_resource type="Script" uid="uid://b6gkp1dycyw0f" path="res://scripts/jack.gd" id="1_eykuw"]
+[ext_resource type="Texture2D" uid="uid://b8xpt6kxwtn6f" path="res://assets/toys/jack_in_the_box/box/img_jack_box_blue.png" id="1_ueteg"]
+[ext_resource type="Texture2D" uid="uid://dlhg6vie2f802" path="res://assets/toys/jack_in_the_box/body/img_jack_body_blue.png" id="2_7nm77"]
+[ext_resource type="Texture2D" uid="uid://hta4ua1sg2x1" path="res://assets/toys/jack_in_the_box/hat/img_jack_hat_blue.png" id="3_eykuw"]
+[ext_resource type="Texture2D" uid="uid://hawque4si05a" path="res://assets/toys/jack_in_the_box/img_jack_outline.png" id="4_nnuip"]
+[ext_resource type="PackedScene" uid="uid://vkg4t3iw1t0b" path="res://scenes/draggable.tscn" id="5_7nm77"]
+[ext_resource type="Texture2D" uid="uid://bv1u0rs4uhph1" path="res://assets/toys/jack_in_the_box/img_jack_crank.png" id="6_nnuip"]
+
+[node name="jack" type="Node2D" unique_id=1839990919 node_paths=PackedStringArray("box", "body", "hat", "crank")]
+scale = Vector2(5, 5)
+script = ExtResource("1_eykuw")
+box = NodePath("box")
+body = NodePath("body")
+hat = NodePath("hat")
+crank = NodePath("crank")
+
+[node name="box" type="Sprite2D" parent="." unique_id=1645574470]
+texture = ExtResource("1_ueteg")
+
+[node name="body" type="Sprite2D" parent="." unique_id=1107427479]
+texture = ExtResource("2_7nm77")
+
+[node name="hat" type="Sprite2D" parent="." unique_id=1247434513]
+texture = ExtResource("3_eykuw")
+
+[node name="base" type="Sprite2D" parent="." unique_id=2059157469]
+texture = ExtResource("4_nnuip")
+
+[node name="crank" type="Sprite2D" parent="." unique_id=1063163313]
+texture = ExtResource("6_nnuip")
+
+[node name="draggable" parent="." unique_id=1473742265 node_paths=PackedStringArray("root") instance=ExtResource("5_7nm77")]
+scale = Vector2(0.6, 0.8)
+root = NodePath("..")

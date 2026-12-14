@@ -5,6 +5,75 @@
 [ext_resource type="Script" uid="uid://cujgdtg014h04" path="res://resources/condition_rule.gd" id="3_hmwgd"]
 [ext_resource type="Script" uid="uid://b4y07v8cf53xx" path="res://resources/or_rule.gd" id="4_glgca"]
 
+[sub_resource type="Resource" id="Resource_gk0ev"]
+script = ExtResource("2_hmwgd")
+characteristic = "crank"
+value = true
+expected_result = true
+description = "A jack in the box must have a crank."
+failure_message = "A jack in the box must have a crank."
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_ein67"]
+script = ExtResource("2_hmwgd")
+characteristic = "box_colour"
+value = 2
+expected_result = true
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_34kd8"]
+script = ExtResource("2_hmwgd")
+characteristic = "body_colour"
+value = 1
+expected_result = true
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_2eyqe"]
+script = ExtResource("3_hmwgd")
+condition = SubResource("Resource_ein67")
+requirement = SubResource("Resource_34kd8")
+value = null
+description = "If the box colour is [color=red]red,[/color] the shirt must be [color=green]green.[/color]"
+failure_message = "The shirt has to be green if the box is red."
+metadata/_custom_type_script = "uid://cujgdtg014h04"
+
+[sub_resource type="Resource" id="Resource_0um32"]
+script = ExtResource("2_hmwgd")
+characteristic = "box_colour"
+value = 0
+expected_result = true
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_mxbyw"]
+script = ExtResource("2_hmwgd")
+characteristic = "hat_colour"
+value = 0
+expected_result = true
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_a8xfr"]
+script = ExtResource("4_glgca")
+ruleList = Array[ExtResource("2_hmwgd")]([SubResource("Resource_0um32"), SubResource("Resource_mxbyw")])
+value = null
+expected_result = true
+metadata/_custom_type_script = "uid://b4y07v8cf53xx"
+
+[sub_resource type="Resource" id="Resource_d065f"]
+script = ExtResource("2_hmwgd")
+characteristic = "body_colour"
+value = 2
+metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
+
+[sub_resource type="Resource" id="Resource_8b2s8"]
+script = ExtResource("3_hmwgd")
+condition = SubResource("Resource_a8xfr")
+requirement = SubResource("Resource_d065f")
+value = null
+expected_result = true
+description = "If the hat or box colour is [color=blue]blue,[/color] the shirt must NOT be [color=red]red.[/color]"
+failure_message = "The shirt can't be red if the box or hat are blue."
+metadata/_custom_type_script = "uid://cujgdtg014h04"
+
 [sub_resource type="Resource" id="Resource_e7kfv"]
 script = ExtResource("2_hmwgd")
 characteristic = "eye_color"
@@ -13,7 +82,7 @@ description = "The robots eyes must not be [color=red]red.[/color]"
 failure_message = "Red eyes are not allowed."
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
-[sub_resource type="Resource" id="Resource_a8xfr"]
+[sub_resource type="Resource" id="Resource_egk4g"]
 script = ExtResource("2_hmwgd")
 characteristic = "antenna"
 value = [true, true, true]
@@ -44,7 +113,7 @@ description = "If the robot has two antenna, the base colour must be [color=gree
 failure_message = "Two-antenna robots must be green."
 metadata/_custom_type_script = "uid://cujgdtg014h04"
 
-[sub_resource type="Resource" id="Resource_8b2s8"]
+[sub_resource type="Resource" id="Resource_rijbu"]
 script = ExtResource("2_hmwgd")
 characteristic = "stripe_number"
 value = 0
@@ -52,14 +121,14 @@ description = "All tops must have at least one stripe."
 failure_message = "All tops must have at least one stripe."
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
-[sub_resource type="Resource" id="Resource_0um32"]
+[sub_resource type="Resource" id="Resource_q1hly"]
 script = ExtResource("2_hmwgd")
 characteristic = "base_color"
 value = 0
 expected_result = true
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
-[sub_resource type="Resource" id="Resource_d065f"]
+[sub_resource type="Resource" id="Resource_ycxas"]
 script = ExtResource("2_hmwgd")
 characteristic = "base_color"
 value = 1
@@ -68,13 +137,13 @@ metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
 [sub_resource type="Resource" id="Resource_racf3"]
 script = ExtResource("4_glgca")
-ruleList = Array[ExtResource("2_hmwgd")]([SubResource("Resource_0um32"), SubResource("Resource_d065f")])
+ruleList = Array[ExtResource("2_hmwgd")]([SubResource("Resource_q1hly"), SubResource("Resource_ycxas")])
 value = null
 description = "A top must either be [color=dark_goldenrod]brown[/color] or [color=purple]purple.[/color]"
 failure_message = "Top must either be brown or purple."
 metadata/_custom_type_script = "uid://b4y07v8cf53xx"
 
-[sub_resource type="Resource" id="Resource_mxbyw"]
+[sub_resource type="Resource" id="Resource_qh2cv"]
 script = ExtResource("2_hmwgd")
 characteristic = "stripe_number"
 value = 2
@@ -91,7 +160,7 @@ metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
 [sub_resource type="Resource" id="Resource_goav7"]
 script = ExtResource("3_hmwgd")
-condition = SubResource("Resource_mxbyw")
+condition = SubResource("Resource_qh2cv")
 requirement = SubResource("Resource_hug1f")
 value = null
 description = "If there are exactly two stripes, the top one must be [color=green]green[/color]."
@@ -100,6 +169,7 @@ metadata/_custom_type_script = "uid://cujgdtg014h04"
 
 [resource]
 script = ExtResource("1_goav7")
-top_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_8b2s8"), SubResource("Resource_racf3"), SubResource("Resource_goav7")])
-robot_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_e7kfv"), SubResource("Resource_a8xfr"), SubResource("Resource_hmwgd")])
+top_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_rijbu"), SubResource("Resource_racf3"), SubResource("Resource_goav7")])
+robot_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_e7kfv"), SubResource("Resource_egk4g"), SubResource("Resource_hmwgd")])
+jack_rules = Array[ExtResource("2_hmwgd")]([SubResource("Resource_gk0ev"), SubResource("Resource_2eyqe"), SubResource("Resource_8b2s8")])
 metadata/_custom_type_script = "uid://ddwi2nvg6knom"
