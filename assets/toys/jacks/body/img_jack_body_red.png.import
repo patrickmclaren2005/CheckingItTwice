@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxrkx0xpoul8u"
-path="res://.godot/imported/img_jack_hat_red.png-da5b8768b7e2ae56d328342ffbcc7efe.ctex"
+uid="uid://0xbg11641etf"
+path="res://.godot/imported/img_jack_body_red.png-bb06fbecb66c90ff5db9fe66eebc6481.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/toys/jack_in_the_box/hat/img_jack_hat_red.png"
-dest_files=["res://.godot/imported/img_jack_hat_red.png-da5b8768b7e2ae56d328342ffbcc7efe.ctex"]
+source_file="res://assets/toys/jacks/body/img_jack_body_red.png"
+dest_files=["res://.godot/imported/img_jack_body_red.png-bb06fbecb66c90ff5db9fe66eebc6481.ctex"]
 
 [params]
 

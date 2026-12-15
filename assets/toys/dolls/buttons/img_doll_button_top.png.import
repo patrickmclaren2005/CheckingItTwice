@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv1u0rs4uhph1"
-path="res://.godot/imported/img_jack_crank.png-d20e7043b74ae460e4a80e4d192f7017.ctex"
+uid="uid://dmk6r6b8ca1lh"
+path="res://.godot/imported/img_doll_button_top.png-96b8863c3fe0837e9bba2524c5a960bf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/toys/jack_in_the_box/img_jack_crank.png"
-dest_files=["res://.godot/imported/img_jack_crank.png-d20e7043b74ae460e4a80e4d192f7017.ctex"]
+source_file="res://assets/toys/dolls/buttons/img_doll_button_top.png"
+dest_files=["res://.godot/imported/img_doll_button_top.png-96b8863c3fe0837e9bba2524c5a960bf.ctex"]
 
 [params]
 

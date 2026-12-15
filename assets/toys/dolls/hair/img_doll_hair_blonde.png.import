@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk7hmx07eixf3"
-path="res://.godot/imported/img_jack_box_red.png-760425c795ed8f46c0c00a8ebe4254d8.ctex"
+uid="uid://bml3ulsfadrps"
+path="res://.godot/imported/img_doll_hair_blonde.png-a70d2bf31d56757b783b1526c240a3f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/toys/jack_in_the_box/box/img_jack_box_red.png"
-dest_files=["res://.godot/imported/img_jack_box_red.png-760425c795ed8f46c0c00a8ebe4254d8.ctex"]
+source_file="res://assets/toys/dolls/hair/img_doll_hair_blonde.png"
+dest_files=["res://.godot/imported/img_doll_hair_blonde.png-a70d2bf31d56757b783b1526c240a3f4.ctex"]
 
 [params]
 

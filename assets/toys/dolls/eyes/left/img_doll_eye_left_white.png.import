@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlhg6vie2f802"
-path="res://.godot/imported/img_jack_body_blue.png-4d8813af17565ab1d07c3f0fe971de73.ctex"
+uid="uid://b3td1j1tf1v01"
+path="res://.godot/imported/img_doll_eye_left_white.png-aab7be56e2e2f456092d6cd7b461a828.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/toys/jack_in_the_box/body/img_jack_body_blue.png"
-dest_files=["res://.godot/imported/img_jack_body_blue.png-4d8813af17565ab1d07c3f0fe971de73.ctex"]
+source_file="res://assets/toys/dolls/eyes/left/img_doll_eye_left_white.png"
+dest_files=["res://.godot/imported/img_doll_eye_left_white.png-aab7be56e2e2f456092d6cd7b461a828.ctex"]
 
 [params]
 
