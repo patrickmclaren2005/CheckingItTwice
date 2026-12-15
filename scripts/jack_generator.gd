@@ -1,9 +1,7 @@
 class_name JackGenerator
-extends Node2D
+extends ToyGenerator
 
 const JACK_SCENE = preload("res://scenes/jack.tscn")
-
-var rng = RandomNumberGenerator.new()
 
 var bodies = ToyBlueprints.JackColors
 var hats = ToyBlueprints.JackColors
@@ -27,7 +25,7 @@ var boxes = ToyBlueprints.JackColors
 @export_category("Misc")
 @export var rulebook:Rulebook
 
-func create_jack():
+func create_toy():
 	var box_index = rng.rand_weighted(box_weights)
 	var hat_index = rng.rand_weighted(hat_weights)
 	var body_index = rng.rand_weighted(body_weights)

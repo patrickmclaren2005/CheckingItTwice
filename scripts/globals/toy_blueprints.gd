@@ -50,3 +50,30 @@ enum JackColors {
 	RED
 }
 #endregion
+#region Doll
+enum DollHairs {
+	BROWN,
+	BLONDE,
+	RED
+}
+enum DollShirts {
+	BLUE,
+	ORANGE,
+	PURPLE
+}
+enum DollButtonNum {
+	ZERO,
+	ONE,
+	TWO
+}
+enum DollEyeNum {
+	ZERO,
+	ONE,
+	TWO
+}
+enum DollEyeColours {
+	BLUE,
+	RED,
+	WHITE
+}
+#endregion

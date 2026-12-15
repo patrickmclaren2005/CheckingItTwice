@@ -13,6 +13,11 @@ var start_in_drag:bool = false
 
 var current_area:Area2D
 
+func _ready() -> void:
+	if root == null:
+		push_warning("Warning: Root of draggable is null. Assigning...")
+		root = get_parent()
+
 func _physics_process(_delta: float) -> void:
 	var view_rect:Rect2 = get_viewport_rect()
 	var vec_rect:Vector2 = view_rect.size

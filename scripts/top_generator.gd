@@ -1,9 +1,7 @@
 class_name TopGenerator
-extends Node2D
+extends ToyGenerator
 
 const TOP_SCENE = preload("res://scenes/top.tscn")
-
-var rng = RandomNumberGenerator.new()
 
 var bases = ToyBlueprints.TopBaseColors
 var stripes = ToyBlueprints.TopStripeColors
@@ -17,7 +15,7 @@ var stripe_nums = ToyBlueprints.TopStripeNumbers
 
 @export var rulebook:Rulebook
 
-func create_top():
+func create_toy():
 	var base_index = rng.rand_weighted(base_weights)
 	var top_base = bases.values()[base_index]
 	var stripe_num_index = rng.rand_weighted(stripe_num_weights)

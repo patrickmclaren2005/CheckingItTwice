@@ -1,9 +1,7 @@
 class_name RobotGenerator
-extends Node2D
+extends ToyGenerator
 
 const ROBOT_SCENE = preload("res://scenes/robot.tscn")
-
-var rng = RandomNumberGenerator.new()
 
 var bases = ToyBlueprints.RobotBaseColors
 var eyes = ToyBlueprints.RobotEyeColors
@@ -23,7 +21,7 @@ var antenna = ToyBlueprints.RobotAntennaNumbers
 @export_category("Misc")
 @export var rulebook:Rulebook
 
-func create_robot():
+func create_toy():
 	var base_index = rng.rand_weighted(base_weights)
 	var robot_base = bases.values()[base_index]
 	var eye_index = rng.rand_weighted(eye_weights)

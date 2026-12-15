@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b0byf2ntyjd2e"]
+
+[ext_resource type="Script" uid="uid://ch2pkoyjxrwy3" path="res://scripts/doll.gd" id="1_3mwwm"]
+[ext_resource type="Texture2D" uid="uid://bml3ulsfadrps" path="res://assets/toys/dolls/hair/img_doll_hair_blonde.png" id="1_na3qk"]
+[ext_resource type="Texture2D" uid="uid://du85rh1n7visb" path="res://assets/toys/dolls/img_doll_base.png" id="2_3mwwm"]
+[ext_resource type="Texture2D" uid="uid://bypq1skqaxkc7" path="res://assets/toys/dolls/shirts/img_doll_shirt_purple.png" id="3_78aqm"]
+[ext_resource type="Texture2D" uid="uid://dmk6r6b8ca1lh" path="res://assets/toys/dolls/buttons/img_doll_button_top.png" id="4_bo73q"]
+[ext_resource type="Texture2D" uid="uid://dfbefqnp50hou" path="res://assets/toys/dolls/buttons/img_doll_button_bottom.png" id="5_wjkj2"]
+[ext_resource type="Texture2D" uid="uid://fnqvhbelv8ax" path="res://assets/toys/dolls/eyes/left/img_doll_eye_left_blue.png" id="6_2lb2t"]
+[ext_resource type="Texture2D" uid="uid://bdtd4ujevnhp8" path="res://assets/toys/dolls/eyes/right/img_doll_eye_right_red.png" id="7_ona7m"]
+[ext_resource type="PackedScene" uid="uid://vkg4t3iw1t0b" path="res://scenes/draggable.tscn" id="9_78aqm"]
+
+[node name="doll" type="Node2D" unique_id=653741143 node_paths=PackedStringArray("hair", "shirt", "buttons", "eyes")]
+scale = Vector2(5, 5)
+script = ExtResource("1_3mwwm")
+hair = NodePath("hair")
+shirt = NodePath("shirt")
+buttons = [NodePath("buttons/top"), NodePath("buttons/bottom")]
+eyes = [NodePath("eyes/left"), NodePath("eyes/right")]
+
+[node name="hair" type="Sprite2D" parent="." unique_id=1478808549]
+texture = ExtResource("1_na3qk")
+
+[node name="shirt" type="Sprite2D" parent="." unique_id=699194648]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("3_78aqm")
+
+[node name="base" type="Sprite2D" parent="." unique_id=864808213]
+texture = ExtResource("2_3mwwm")
+
+[node name="buttons" type="Node2D" parent="." unique_id=2123671932]
+
+[node name="top" type="Sprite2D" parent="buttons" unique_id=870776337]
+texture = ExtResource("4_bo73q")
+
+[node name="bottom" type="Sprite2D" parent="buttons" unique_id=1305901528]
+texture = ExtResource("5_wjkj2")
+
+[node name="eyes" type="Node2D" parent="." unique_id=2146388381]
+
+[node name="left" type="Sprite2D" parent="eyes" unique_id=1909661035]
+texture = ExtResource("6_2lb2t")
+
+[node name="right" type="Sprite2D" parent="eyes" unique_id=1051740852]
+texture = ExtResource("7_ona7m")
+
+[node name="draggable" parent="." unique_id=1473742265 node_paths=PackedStringArray("root") instance=ExtResource("9_78aqm")]
+scale = Vector2(0.8, 0.8)
+root = NodePath("..")

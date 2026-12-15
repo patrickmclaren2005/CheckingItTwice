@@ -4,16 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://dot6ds1op2a6l" path="res://scenes/top_generator.tscn" id="2_kxvdo"]
 [ext_resource type="PackedScene" uid="uid://d04wgaks2drwh" path="res://scenes/robot_generator.tscn" id="3_4n443"]
 [ext_resource type="PackedScene" uid="uid://ceo4lfg8pe5ur" path="res://scenes/jack_generator.tscn" id="4_4n443"]
+[ext_resource type="PackedScene" uid="uid://de3614bcu7ur2" path="res://scenes/doll_generator.tscn" id="5_7rqfm"]
 
-[node name="generator_manager" type="Node2D" unique_id=683862801 node_paths=PackedStringArray("top_gen", "robot_gen", "jack_gen")]
+[node name="generator_manager" type="Node2D" unique_id=683862801 node_paths=PackedStringArray("generators")]
 script = ExtResource("1_wi6na")
-top_gen = NodePath("top_generator")
-robot_gen = NodePath("robot_generator")
-jack_gen = NodePath("jack_generator")
-gen_weights = PackedFloat32Array(30, 30, 40)
+generators = [NodePath("top_generator"), NodePath("robot_generator"), NodePath("jack_generator"), NodePath("doll_generator")]
+gen_weights = PackedFloat32Array(25, 25, 25, 25)
 
 [node name="top_generator" parent="." unique_id=902128102 instance=ExtResource("2_kxvdo")]
 
 [node name="robot_generator" parent="." unique_id=288302665 instance=ExtResource("3_4n443")]
 
 [node name="jack_generator" parent="." unique_id=532160474 instance=ExtResource("4_4n443")]
+
+[node name="doll_generator" parent="." unique_id=1015795360 instance=ExtResource("5_7rqfm")]

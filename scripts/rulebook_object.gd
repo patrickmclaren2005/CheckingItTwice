@@ -36,6 +36,10 @@ func create_rulebook():
 	jack_page.rules = rulebook.jack_rules
 	add_page(jack_page)
 	
+	var doll_page:RulebookPage = rulebook_page.instantiate()
+	doll_page.rules = rulebook.doll_rules
+	add_page(doll_page)
+	
 	var back:RulebookCover = rulebook_back.instantiate()
 	add_page(back)
 	
