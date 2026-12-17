@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://vkg4t3iw1t0b"]
 
 [ext_resource type="Script" uid="uid://buvg52eim4lwy" path="res://scripts/draggable.gd" id="1_g8jaa"]
+[ext_resource type="PackedScene" uid="uid://d146ug2oqjqa2" path="res://scenes/shadow.tscn" id="2_15mg1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
-[node name="draggable" type="Area2D" unique_id=1473742265]
+[node name="draggable" type="Area2D" unique_id=1473742265 node_paths=PackedStringArray("shadow")]
 script = ExtResource("1_g8jaa")
+shadow = NodePath("shadow")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371076242]
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="shadow" parent="." unique_id=1606742108 instance=ExtResource("2_15mg1")]
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d146ug2oqjqa2"]
+
+[ext_resource type="Script" uid="uid://dwypq6udtfauc" path="res://scripts/shadow.gd" id="1_0rvn4"]
+[ext_resource type="Texture2D" uid="uid://do8eyaruv4yn7" path="res://assets/rulebook/img_rulebook_cover.png" id="2_jqplm"]
+
+[node name="shadow" type="Node2D" unique_id=1606742108 node_paths=PackedStringArray("shadow_sprite")]
+script = ExtResource("1_0rvn4")
+shadow_sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1547580084]
+self_modulate = Color(0, 0, 0, 0.34901962)
+texture = ExtResource("2_jqplm")

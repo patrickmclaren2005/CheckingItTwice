@@ -9,8 +9,8 @@
 script = ExtResource("2_hmwgd")
 characteristic = "buttons"
 value = [false, false]
-description = "The doll must have at least one button."
-failure_message = "Dolls cannot have zero buttons."
+description = "The doll must have at least one shirt button."
+failure_message = "Dolls cannot have zero shirt buttons."
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 
 [sub_resource type="Resource" id="Resource_mxbyw"]
@@ -23,7 +23,7 @@ metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 [sub_resource type="Resource" id="Resource_d065f"]
 script = ExtResource("2_hmwgd")
 characteristic = "shirt"
-value = 2
+value = 1
 expected_result = true
 metadata/_custom_type_script = "uid://bk0jf3k4eefbq"
 

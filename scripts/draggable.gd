@@ -4,6 +4,7 @@ extends Area2D
 signal destroyed_rulebook
 
 @export var root:Node2D
+@export var shadow:Shadow
 @export var drag_enabled:bool = true
 
 var mouse_detected:bool = false
@@ -37,6 +38,11 @@ func _input(_event: InputEvent) -> void:
 		if is_being_dragged == true:
 			send_toy(current_area)
 		is_being_dragged = false
+	
+	if is_being_dragged:
+		shadow.show_shadow()
+	else:
+		shadow.hide_shadow()
 func _on_mouse_entered() -> void:
 	mouse_detected = true
 

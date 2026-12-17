@@ -34,3 +34,8 @@ texture = ExtResource("5_sycts")
 [node name="Area2D" parent="." unique_id=1473742265 node_paths=PackedStringArray("root") instance=ExtResource("6_q5kvo")]
 scale = Vector2(0.8, 0.8)
 root = NodePath("..")
+
+[node name="shadow" parent="Area2D" index="1" unique_id=1606742108 node_paths=PackedStringArray("root_sprite")]
+root_sprite = NodePath("../../base")
+
+[editable path="Area2D"]
