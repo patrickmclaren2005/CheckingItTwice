@@ -1,15 +1,19 @@
 class_name Shadow
 extends Node2D
 
-@export var root_sprite:Sprite2D
+@export var root_sprite:Node2D
 @export var shadow_sprite:Sprite2D
-@export var offset:float = 10.0
+@export var offset:float = 5.0
 
 func _ready() -> void:
-	shadow_sprite.texture = root_sprite.texture
+	if root_sprite is Sprite2D:
+		shadow_sprite.texture = root_sprite.texture
+	shadow_sprite.z_index = -1
+	shadow_sprite.position.y = offset
+	hide_shadow()
 
 func show_shadow():
-	root_sprite.position.y = root_sprite.position.y - offset
+	shadow_sprite.visible = true
 
 func hide_shadow():
-	root_sprite.position.y = root_sprite.position.y + offset
+	shadow_sprite.visible = false

@@ -15,9 +15,18 @@ var start_in_drag:bool = false
 var current_area:Area2D
 
 func _ready() -> void:
+	print("Shadow exported reference: ", shadow)
+	print("Shadow node path: ", get_path())
+
 	if root == null:
 		push_warning("Warning: Root of draggable is null. Assigning...")
 		root = get_parent()
+
+	if shadow == null:
+		print("Shadow is null, attempting node lookup...")
+		shadow = $shadow
+
+	print("Shadow after assignment: ", shadow)
 
 func _physics_process(_delta: float) -> void:
 	var view_rect:Rect2 = get_viewport_rect()
@@ -29,6 +38,8 @@ func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("select"):
 		if mouse_detected:
 			distance_from_mouse = root.position - get_global_mouse_position()
+			if shadow:
+				shadow.show_shadow()
 		start_in_drag = mouse_detected
 	if Input.is_action_pressed("select") and start_in_drag:
 		if mouse_detected and root:
@@ -38,11 +49,8 @@ func _input(_event: InputEvent) -> void:
 		if is_being_dragged == true:
 			send_toy(current_area)
 		is_being_dragged = false
-	
-	if is_being_dragged:
-		shadow.show_shadow()
-	else:
-		shadow.hide_shadow()
+		if shadow:
+			shadow.hide_shadow()
 func _on_mouse_entered() -> void:
 	mouse_detected = true
 

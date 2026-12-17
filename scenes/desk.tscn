@@ -24,6 +24,7 @@ rulebook = ExtResource("2_8atfi")
 lifebar = NodePath("lifebar")
 
 [node name="bg" type="Sprite2D" parent="." unique_id=1009654673]
+z_index = -100
 position = Vector2(589.44446, 328)
 scale = Vector2(3.777778, 3.7777777)
 texture = ExtResource("3_6cq47")
@@ -83,3 +84,4 @@ position = Vector2(51, 98)
 [connection signal="destroyed_rulebook" from="rulebook_object/draggable" to="." method="_on_draggable_destroyed_rulebook"]
 
 [editable path="rulebook_object"]
+[editable path="rulebook_object/draggable"]
