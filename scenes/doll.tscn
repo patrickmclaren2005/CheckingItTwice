@@ -47,3 +47,9 @@ texture = ExtResource("7_ona7m")
 [node name="draggable" parent="." unique_id=1473742265 node_paths=PackedStringArray("root") instance=ExtResource("9_78aqm")]
 scale = Vector2(0.8, 0.8)
 root = NodePath("..")
+
+[node name="Sprite2D" parent="draggable/shadow" parent_id_path=PackedInt32Array(1473742265, 1606742108) index="0" unique_id=1547580084]
+texture = ExtResource("2_3mwwm")
+
+[editable path="draggable"]
+[editable path="draggable/shadow"]

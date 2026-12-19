@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cj8srnbs8ihhd" path="res://scripts/top.gd" id="1_aclgy"]
 [ext_resource type="PackedScene" uid="uid://vkg4t3iw1t0b" path="res://scenes/draggable.tscn" id="3_kl8r5"]
+[ext_resource type="Texture2D" uid="uid://b1aeym0r527fa" path="res://assets/toys/tops/bases/img_spinningtop_base_beige.png" id="3_uqi4l"]
 
 [node name="top" type="Node2D" unique_id=176389399 node_paths=PackedStringArray("base_sprite", "top_stripe", "mid_stripe", "bot_stripe")]
 scale = Vector2(5, 5)
@@ -27,4 +28,8 @@ root = NodePath("..")
 [node name="CollisionShape2D" parent="Area2D" index="0" unique_id=1371076242]
 scale = Vector2(1.6, 1.6)
 
+[node name="Sprite2D" parent="Area2D/shadow" parent_id_path=PackedInt32Array(1473742265, 1606742108) index="0" unique_id=1547580084]
+texture = ExtResource("3_uqi4l")
+
 [editable path="Area2D"]
+[editable path="Area2D/shadow"]
